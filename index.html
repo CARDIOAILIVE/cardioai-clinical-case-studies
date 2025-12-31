@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinical Case Studies - Module 2</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary-blue: #2C5F7D;
+            --secondary-blue: #1B5A8A;
+            --light-blue: #52B5E5;
+            --accent-red: #FF6B6B;
+            --success-green: #2C5F2D;
+            --page-bg: #F8F9FA;
+            --text-dark: #212529;
+            --text-light: #6C757D;
+        }
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: var(--text-dark); background: var(--page-bg); }
+        .hero { background: linear-gradient(135deg, var(--light-blue) 0%, var(--primary-blue) 100%); color: white; padding: 80px 20px; text-align: center; }
+        .hero h1 { font-size: 3rem; margin-bottom: 15px; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 60px 20px; }
+        .section-title { font-size: 2.5rem; color: var(--primary-blue); margin-bottom: 30px; }
+        .case-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; margin: 40px 0; }
+        .case-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: all 0.3s; border-left: 5px solid var(--primary-blue); }
+        .case-card:hover { transform: translateY(-5px); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+        .case-header { padding: 25px; background: linear-gradient(135deg, #F5F5F5, #E0E0E0); }
+        .case-number { font-size: 0.85rem; color: var(--primary-blue); font-weight: 700; margin-bottom: 8px; }
+        .case-title { font-size: 1.5rem; font-weight: 700; color: var(--text-dark); margin-bottom: 10px; }
+        .case-category { display: inline-block; padding: 5px 15px; background: var(--light-blue); color: white; border-radius: 15px; font-size: 0.85rem; font-weight: 600; }
+        .case-body { padding: 25px; }
+        .case-summary { color: var(--text-dark); line-height: 1.7; margin-bottom: 20px; padding: 15px; background: #FFF9E6; border-left: 3px solid var(--warning-yellow); border-radius: 5px; }
+        .case-details { margin: 20px 0; }
+        .detail-row { display: flex; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #E0E0E0; }
+        .detail-label { font-weight: 700; color: var(--primary-blue); min-width: 120px; }
+        .detail-value { color: var(--text-dark); flex: 1; }
+        .learning-points { margin: 20px 0; }
+        .learning-points h4 { color: var(--primary-blue); margin-bottom: 10px; font-size: 1.1rem; }
+        .learning-points ul { list-style: none; padding: 0; }
+        .learning-points li { padding: 8px 0; padding-left: 25px; position: relative; }
+        .learning-points li::before { content: '✓'; position: absolute; left: 0; color: var(--success-green); font-weight: 700; }
+        .case-footer { padding: 0 25px 25px; display: flex; gap: 10px; flex-wrap: wrap; }
+        .btn { display: inline-block; padding: 12px 25px; background: var(--primary-blue); color: white; text-decoration: none; border-radius: 8px; font-weight: 600; transition: all 0.3s; font-size: 0.9rem; }
+        .btn:hover { background: var(--secondary-blue); transform: translateY(-2px); }
+        .complexity-badge { display: inline-block; padding: 4px 12px; border-radius: 12px; font-size: 0.8rem; font-weight: 600; margin-left: 10px; }
+        .complexity-moderate { background: #FFF9C4; color: #F57F17; }
+        .complexity-complex { background: #FFCDD2; color: #C62828; }
+        .info-box { background: linear-gradient(135deg, #E8F5E9, #C8E6C9); border-left: 5px solid var(--success-green); padding: 25px; margin: 40px 0; border-radius: 10px; }
+        footer { background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue)); color: white; padding: 40px 20px; text-align: center; margin-top: 80px; }
+        @media (max-width: 768px) { .case-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>📋 Clinical Case Studies</h1>
+        <p style="font-size: 1.2rem; margin-top: 15px;">Module 2: Clinical Applications</p>
+    </div>
+
+    <section class="container">
+        <div class="info-box">
+            <h3 style="color: var(--success-green); margin-bottom: 15px;">🎯 About These Cases</h3>
+            <p style="line-height: 1.8;">
+                Real-world clinical scenarios adapted from actual patient cases (de-identified). Each case includes
+                clinical presentation, AI-assisted analysis, diagnostic findings, and expert commentary. Use these
+                cases to practice clinical decision-making with AI tools.
+            </p>
+        </div>
+
+        <h2 class="section-title">Week 5: AI in Cardiac Imaging Cases</h2>
+        <div class="case-grid">
+            <div class="case-card">
+                <div class="case-header">
+                    <div class="case-number">CASE 5.1</div>
+                    <h3 class="case-title">AI-Detected Severe AS</h3>
+                    <span class="case-category">Echocardiography</span>
+                    <span class="complexity-badge complexity-moderate">Moderate</span>
+                </div>
+                <div class="case-body">
+                    <div class="case-summary">
+                        <strong>Clinical Scenario:</strong> 78-year-old male with exertional dyspnea. AI echo analysis
+                        flagged severe aortic stenosis with discordant gradient-velocity data.
+                    </div>
+                    <div class="case-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Age/Gender:</span>
+                            <span class="detail-value">78M</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Presentation:</span>
+                            <span class="detail-value">Progressive dyspnea on exertion, fatigue</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">AI Findings:</span>
+                            <span class="detail-value">AVA 0.8 cm², Mean gradient 35 mmHg, Peak velocity 4.2 m/s</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Challenge:</span>
+                            <span class="detail-value">Low-flow, low-gradient AS interpretation</span>
+                        </div>
+                    </div>
+                    <div class="learning-points">
+                        <h4>Key Learning Points:</h4>
+                        <ul>
+                            <li>AI automated valve quantification accuracy</li>
+                            <li>Recognizing discordant gradient patterns</li>
+                            <li>Integrating AI findings with clinical context</li>
+                            <li>When to request additional imaging</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="case-footer">
+                    <a href="https://case-study-sas.vercel.app/" target="_blank" class="btn">📖 Full Case</a>
+                </div>
+            </div>
+
+            <div class="case-card">
+                <div class="case-header">
+                    <div class="case-number">CASE 5.2</div>
+                    <h3 class="case-title">Cardiac MRI Scar Detection</h3>
+                    <span class="case-category">Cardiac MRI</span>
+                    <span class="complexity-badge complexity-complex">Complex</span>
+                </div>
+                <div class="case-body">
+                    <div class="case-summary">
+                        <strong>Clinical Scenario:</strong> 52-year-old female post-MI. AI-powered MRI analysis detected
+                        non-ischemic scar pattern suggesting additional cardiomyopathy.
+                    </div>
+                    <div class="case-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Age/Gender:</span>
+                            <span class="detail-value">52F</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">History:</span>
+                            <span class="detail-value">Anterior STEMI 3 months prior, persistent LV dysfunction</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">AI Analysis:</span>
+                            <span class="detail-value">Mid-wall fibrosis, LVEF 38%, unexpected distribution</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Challenge:</span>
+                            <span class="detail-value">Mixed ischemic and non-ischemic pattern</span>
+                        </div>
+                    </div>
+                    <div class="learning-points">
+                        <h4>Key Learning Points:</h4>
+                        <ul>
+                            <li>AI scar quantification and mapping</li>
+                            <li>Ischemic vs. non-ischemic patterns</li>
+                            <li>Prognostic implications of scar burden</li>
+                            <li>Impact on ICD decision-making</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="case-footer">
+                    <a href="https://cardioai-mri-scar-detection.vercel.app/" target="_blank" class="btn">📖 Full Case</a>
+                </div>
+            </div>
+
+            <div class="case-card">
+                <div class="case-header">
+                    <div class="case-number">CASE 5.3</div>
+                    <h3 class="case-title">FFR-CT Guided Management</h3>
+                    <span class="case-category">CT Angiography</span>
+                    <span class="complexity-badge complexity-complex">Complex</span>
+                </div>
+                <div class="case-body">
+                    <div class="case-summary">
+                        <strong>Clinical Scenario:</strong> 65-year-old male with atypical chest pain. CT showed
+                        intermediate LAD lesion; FFR-CT analysis revealed hemodynamically significant stenosis.
+                    </div>
+                    <div class="case-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Age/Gender:</span>
+                            <span class="detail-value">65M</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Symptoms:</span>
+                            <span class="detail-value">Atypical chest pressure, positive stress test</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">CCTA:</span>
+                            <span class="detail-value">60% proximal LAD stenosis, mixed plaque</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">FFR-CT:</span>
+                            <span class="detail-value">0.73 (abnormal), non-culprit vessels normal</span>
+                        </div>
+                    </div>
+                    <div class="learning-points">
+                        <h4>Key Learning Points:</h4>
+                        <ul>
+                            <li>FFR-CT methodology and interpretation</li>
+                            <li>Clinical decision-making with FFR-CT</li>
+                            <li>Cost-effectiveness vs. invasive FFR</li>
+                            <li>Integration into clinical pathways</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="case-footer">
+                    <a href="https://cade-53-ffr-ct-guided-treatment.vercel.app/" target="_blank" class="btn">📖 Full Case</a>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title" style="margin-top: 80px;">Week 6: AI in Electrophysiology Cases</h2>
+        <div class="case-grid">
+            <div class="case-card">
+                <div class="case-header">
+                    <div class="case-number">CASE 6.1</div>
+                    <h3 class="case-title">AI-ECG Hyperkalemia Detection</h3>
+                    <span class="case-category">ECG Analysis</span>
+                    <span class="complexity-badge complexity-moderate">Moderate</span>
+                </div>
+                <div class="case-body">
+                    <div class="case-summary">
+                        <strong>Clinical Scenario:</strong> 68-year-old with CKD presents to ED with weakness. AI-ECG
+                        algorithm flagged high probability of hyperkalemia before lab results available.
+                    </div>
+                    <div class="case-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Age/Gender:</span>
+                            <span class="detail-value">68M</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">History:</span>
+                            <span class="detail-value">Stage 4 CKD, DM, HTN on ACE-I</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">AI Alert:</span>
+                            <span class="detail-value">92% probability K+ >5.5 mEq/L</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Actual K+:</span>
+                            <span class="detail-value">6.2 mEq/L (confirmed 15 min later)</span>
+                        </div>
+                    </div>
+                    <div class="learning-points">
+                        <h4>Key Learning Points:</h4>
+                        <ul>
+                            <li>AI-ECG for electrolyte abnormalities</li>
+                            <li>Early treatment initiation strategies</li>
+                            <li>Clinical validation and reliability</li>
+                            <li>Integration into ED workflows</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="case-footer">
+                    <a href="https://ai-ecg-hyperkalemia-detection.vercel.app/" target="_blank" class="btn">📖 Full Case</a>
+                </div>
+            </div>
+
+            <div class="case-card">
+                <div class="case-header">
+                    <div class="case-number">CASE 6.2</div>
+                    <h3 class="case-title">Wearable AF Detection</h3>
+                    <span class="case-category">Remote Monitoring</span>
+                    <span class="complexity-badge complexity-moderate">Moderate</span>
+                </div>
+                <div class="case-body">
+                    <div class="case-summary">
+                        <strong>Clinical Scenario:</strong> 72-year-old with cryptogenic stroke. Apple Watch detected
+                        paroxysmal AF missed on 48-hour Holter monitoring.
+                    </div>
+                    <div class="case-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Age/Gender:</span>
+                            <span class="detail-value">72F</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Event:</span>
+                            <span class="detail-value">Embolic stroke 2 months ago, negative workup</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Initial Tests:</span>
+                            <span class="detail-value">48-hr Holter: NSR, Echo: normal, MRI: embolic pattern</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Watch Finding:</span>
+                            <span class="detail-value">AF episodes 2-4x/week, 20-90 min duration</span>
+                        </div>
+                    </div>
+                    <div class="learning-points">
+                        <h4>Key Learning Points:</h4>
+                        <ul>
+                            <li>Consumer wearables in clinical practice</li>
+                            <li>Cryptogenic stroke evaluation strategies</li>
+                            <li>Anticoagulation decision-making</li>
+                            <li>Long-term monitoring approaches</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="case-footer">
+                    <a href="https://case-62-wearable-af-detection.vercel.app/" target="_blank" class="btn">📖 Full Case</a>
+                </div>
+            </div>
+
+            <div class="case-card">
+                <div class="case-header">
+                    <div class="case-number">CASE 6.3</div>
+                    <h3 class="case-title">AI LV Dysfunction Prediction</h3>
+                    <span class="case-category">ECG Analysis</span>
+                    <span class="complexity-badge complexity-complex">Complex</span>
+                </div>
+                <div class="case-body">
+                    <div class="case-summary">
+                        <strong>Clinical Scenario:</strong> 58-year-old asymptomatic male. Routine ECG with AI analysis
+                        predicted LV dysfunction (EF <35%) despite normal-appearing ECG.
+                    </div>
+                    <div class="case-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Age/Gender:</span>
+                            <span class="detail-value">58M</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Context:</span>
+                            <span class="detail-value">Pre-op clearance, no cardiac history</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">AI Prediction:</span>
+                            <span class="detail-value">88% probability EF <35%</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Echo Confirmed:</span>
+                            <span class="detail-value">LVEF 28%, dilated LV, no prior imaging</span>
+                        </div>
+                    </div>
+                    <div class="learning-points">
+                        <h4>Key Learning Points:</h4>
+                        <ul>
+                            <li>AI detection of hidden LV dysfunction</li>
+                            <li>Screening asymptomatic populations</li>
+                            <li>Early HF intervention opportunities</li>
+                            <li>Implications for clinical workflows</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="case-footer">
+                    <a href="https://case-63-ai-ecg-detection.vercel.app/" target="_blank" class="btn">📖 Full Case</a>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title" style="margin-top: 80px;">Week 7: AI in Heart Failure Cases</h2>
+        <div class="case-grid">
+            <div class="case-card">
+                <div class="case-header">
+                    <div class="case-number">CASE 7.1</div>
+                    <h3 class="case-title">AI-Predicted HF Readmission</h3>
+                    <span class="case-category">Risk Stratification</span>
+                    <span class="complexity-badge complexity-moderate">Moderate</span>
+                </div>
+                <div class="case-body">
+                    <div class="case-summary">
+                        <strong>Clinical Scenario:</strong> 75-year-old with HFrEF discharged after decompensation. AI
+                        model predicted 85% 30-day readmission risk, prompting intensive monitoring.
+                    </div>
+                    <div class="case-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Age/Gender:</span>
+                            <span class="detail-value">75F</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Diagnosis:</span>
+                            <span class="detail-value">HFrEF (EF 25%), NYHA III, recent admission</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">AI Risk Score:</span>
+                            <span class="detail-value">85% 30-day readmission probability</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Intervention:</span>
+                            <span class="detail-value">Telehealth monitoring, home diuretics, weekly visits</span>
+                        </div>
+                    </div>
+                    <div class="learning-points">
+                        <h4>Key Learning Points:</h4>
+                        <ul>
+                            <li>ML-based readmission prediction models</li>
+                            <li>Risk-stratified care pathways</li>
+                            <li>Resource allocation optimization</li>
+                            <li>Preventing avoidable hospitalizations</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="case-footer">
+                    <a href="https://case-71-ai-prediction-hf-readmissio.vercel.app/" target="_blank" class="btn">📖 Full Case</a>
+                </div>
+            </div>
+
+            <div class="case-card">
+                <div class="case-header">
+                    <div class="case-number">CASE 7.2</div>
+                    <h3 class="case-title">CardioMEMS Early Alert</h3>
+                    <span class="case-category">Remote Monitoring</span>
+                    <span class="complexity-badge complexity-complex">Complex</span>
+                </div>
+                <div class="case-body">
+                    <div class="case-summary">
+                        <strong>Clinical Scenario:</strong> 64-year-old with CardioMEMS showing gradual PA pressure
+                        elevation. AI analysis predicted decompensation 5 days before symptoms.
+                    </div>
+                    <div class="case-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Age/Gender:</span>
+                            <span class="detail-value">64M</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Device:</span>
+                            <span class="detail-value">CardioMEMS implanted 6 months ago</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">AI Alert:</span>
+                            <span class="detail-value">PA pressure trend: +8 mmHg over 4 days</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Action:</span>
+                            <span class="detail-value">Increased diuretics, prevented admission</span>
+                        </div>
+                    </div>
+                    <div class="learning-points">
+                        <h4>Key Learning Points:</h4>
+                        <ul>
+                            <li>CardioMEMS pressure interpretation</li>
+                            <li>Early decompensation detection</li>
+                            <li>Proactive diuretic adjustment</li>
+                            <li>Hospitalization prevention strategies</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="case-footer">
+                    <a href="https://case-72-cardiomems-alert.vercel.app/" target="_blank" class="btn">📖 Full Case</a>
+                </div>
+            </div>
+
+            <div class="case-card">
+                <div class="case-header">
+                    <div class="case-number">CASE 7.3</div>
+                    <h3 class="case-title">AI-Guided GDMT Optimization</h3>
+                    <span class="case-category">Treatment Optimization</span>
+                    <span class="complexity-badge complexity-complex">Complex</span>
+                </div>
+                <div class="case-body">
+                    <div class="case-summary">
+                        <strong>Clinical Scenario:</strong> 62-year-old with HFrEF on suboptimal GDMT. AI decision
+                        support tool recommended specific titration strategy leading to improved outcomes.
+                    </div>
+                    <div class="case-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Age/Gender:</span>
+                            <span class="detail-value">62M</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Baseline:</span>
+                            <span class="detail-value">LVEF 32%, ACE-I 50% target, BB 25% target</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">AI Recommendations:</span>
+                            <span class="detail-value">Specific sequence and dosing for optimization</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">3-Month Result:</span>
+                            <span class="detail-value">LVEF 45%, NYHA II→I, optimal GDMT achieved</span>
+                        </div>
+                    </div>
+                    <div class="learning-points">
+                        <h4>Key Learning Points:</h4>
+                        <ul>
+                            <li>AI-assisted medication optimization</li>
+                            <li>Personalized titration strategies</li>
+                            <li>Overcoming GDMT implementation barriers</li>
+                            <li>Decision support tool integration</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="case-footer">
+                    <a href="https://case-73-ai-guided-gmdt-optimization.vercel.app/" target="_blank" class="btn">📖 Full Case</a>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title" style="margin-top: 80px;">Week 8: AI in Interventional Cardiology Cases</h2>
+        <div class="case-grid">
+            <div class="case-card">
+                <div class="case-header">
+                    <div class="case-number">CASE 8.1</div>
+                    <h3 class="case-title">FFR-CT vs Invasive FFR</h3>
+                    <span class="case-category">Lesion Assessment</span>
+                    <span class="complexity-badge complexity-moderate">Moderate</span>
+                </div>
+                <div class="case-body">
+                    <div class="case-summary">
+                        <strong>Clinical Scenario:</strong> 70-year-old with exertional angina. FFR-CT showed
+                        intermediate stenosis as hemodynamically significant, guiding intervention decision.
+                    </div>
+                    <div class="case-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Age/Gender:</span>
+                            <span class="detail-value">70M</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Symptoms:</span>
+                            <span class="detail-value">CCS II angina, positive nuclear stress</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">CCTA:</span>
+                            <span class="detail-value">55% RCA stenosis</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">FFR-CT:</span>
+                            <span class="detail-value">0.76 (abnormal)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Invasive FFR:</span>
+                            <span class="detail-value">0.78 (confirmed), PCI performed</span>
+                        </div>
+                    </div>
+                    <div class="learning-points">
+                        <h4>Key Learning Points:</h4>
+                        <ul>
+                            <li>FFR-CT accuracy and correlation</li>
+                            <li>Non-invasive functional assessment</li>
+                            <li>PCI decision-making strategies</li>
+                            <li>Cost and radiation considerations</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="case-footer">
+                    <a href="https://case-81.vercel.app/" target="_blank" class="btn">📖 Full Case</a>
+                </div>
+            </div>
+
+            <div class="case-card">
+                <div class="case-header">
+                    <div class="case-number">CASE 8.2</div>
+                    <h3 class="case-title">IVUS-Guided Stent Optimization</h3>
+                    <span class="case-category">Intravascular Imaging</span>
+                    <span class="complexity-badge complexity-complex">Complex</span>
+                </div>
+                <div class="case-body">
+                    <div class="case-summary">
+                        <strong>Clinical Scenario:</strong> Complex LAD PCI with AI-powered IVUS analysis detecting
+                        suboptimal stent expansion and edge dissection, prompting further intervention.
+                    </div>
+                    <div class="case-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Age/Gender:</span>
+                            <span class="detail-value">58M</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Lesion:</span>
+                            <span class="detail-value">Proximal LAD 80%, calcified plaque</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Initial Result:</span>
+                            <span class="detail-value">Angiography appeared satisfactory</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">AI-IVUS Alert:</span>
+                            <span class="detail-value">MSA 4.2mm² (suboptimal), distal edge dissection</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Action:</span>
+                            <span class="detail-value">Post-dilation + additional stent, optimal result</span>
+                        </div>
+                    </div>
+                    <div class="learning-points">
+                        <h4>Key Learning Points:</h4>
+                        <ul>
+                            <li>AI-powered IVUS interpretation</li>
+                            <li>Automated MSA calculation</li>
+                            <li>Edge dissection detection</li>
+                            <li>Stent optimization criteria</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="case-footer">
+                    <a href="https://cardioai-case-82.vercel.app/" target="_blank" class="btn">📖 Full Case</a>
+                </div>
+            </div>
+
+            <div class="case-card">
+                <div class="case-header">
+                    <div class="case-number">CASE 8.3</div>
+                    <h3 class="case-title">AI Plaque Characterization</h3>
+                    <span class="case-category">OCT Analysis</span>
+                    <span class="complexity-badge complexity-complex">Complex</span>
+                </div>
+                <div class="case-body">
+                    <div class="case-summary">
+                        <strong>Clinical Scenario:</strong> ACS patient with AI-OCT identifying thin-cap fibroatheroma
+                        in non-culprit lesion, influencing preventive treatment strategy.
+                    </div>
+                    <div class="case-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Age/Gender:</span>
+                            <span class="detail-value">55M</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Presentation:</span>
+                            <span class="detail-value">NSTEMI, distal RCA culprit lesion</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Culprit Treated:</span>
+                            <span class="detail-value">Drug-eluting stent, excellent result</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">AI-OCT Finding:</span>
+                            <span class="detail-value">Proximal LAD TCFA, cap thickness 40μm, large lipid pool</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Strategy:</span>
+                            <span class="detail-value">Aggressive lipid lowering, surveillance imaging</span>
+                        </div>
+                    </div>
+                    <div class="learning-points">
+                        <h4>Key Learning Points:</h4>
+                        <ul>
+                            <li>Vulnerable plaque identification</li>
+                            <li>AI plaque characterization accuracy</li>
+                            <li>Non-culprit lesion management</li>
+                            <li>Preventive intervention strategies</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="case-footer">
+                    <a href="https://cardioai-case-83.vercel.app/" target="_blank" class="btn">📖 Full Case</a>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 60px;">
+            <a href="../index.html" class="btn" style="padding: 15px 40px; font-size: 1rem;">← Back to Module Overview</a>
+        </div>
+    </section>
+
+    <footer>
+        <h3>📋 Clinical Case Studies</h3>
+        <p style="margin-top: 15px;">Module 2: Clinical Applications of AI in Cardiovascular Medicine</p>
+        <p style="margin-top: 20px;">📧 <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="30434540405f42447053514254595f51595c5946551e535f5d">[email&#160;protected]</a> | 📱 +1 (614) 967-8728</p>
